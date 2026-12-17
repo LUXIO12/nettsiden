@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f1ea">
+    <meta name="description" content="Neste Valg hjelper deg å utforske utdanningsretninger som kan passe for deg.">
+    <title>Neste Valg – finn en retning som passer deg</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="auth.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#hjem" data-view="home" aria-label="Neste Valg – til forsiden">
+        <span>NesteValg<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Hovedmeny">
+        <a href="#hjem" data-view="home" class="nav-link active">Forside</a>
+        <a href="#om-oss" data-view="about" class="nav-link">Om Neste Valg</a>
+        <button id="account-button" class="button button-outline button-small" data-action="auth-open">Logg inn</button>
+        <button class="button button-small button-primary nav-cta" data-action="start-free">Start gratis test <span aria-hidden="true">→</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home-view" class="view">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> En liten oppgave kan vise en ny retning</span>
+            <h1>Opplev først.<br>Velg <span>etterpå.</span></h1>
+            <p class="hero-description">Utforsk hva du liker gjennom korte situasjonsoppgaver. Ingen fasit, ingen karakter – bare en ny måte å oppdage mulighetene dine på.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" data-action="start-free">Start gratis test <span aria-hidden="true">→</span></button>
+              <a class="text-link" href="#priser">Utforsk Premium <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-note"><span aria-hidden="true">✦</span> 15 gratis oppgaver · Svar i ditt eget tempo</div>
+          </div>
+          <div class="hero-visual" aria-label="Illustrasjon av mulige studieretninger">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+            <div class="visual-center"><span class="visual-star">✳</span><strong>Din<br>retning</strong><small>begynner her</small></div>
+            <div class="float-card float-card-top"><span class="float-icon icon-blue">✦</span><span><strong>Utforsk</strong><small>det du er nysgjerrig på</small></span></div>
+            <div class="float-card float-card-right"><span class="float-icon icon-green">↗</span><span><strong>Muligheter</strong><small>flere veier videre</small></span></div>
+            <div class="float-card float-card-bottom"><span class="float-icon icon-yellow">♡</span><span><strong>På dine premisser</strong><small>du bestemmer tempoet</small></span></div>
+            <span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">·</span><span class="sparkle sparkle-three">✧</span>
+          </div>
+        </section>
+
+        <section class="trust-strip" aria-label="Om tjenesten">
+          <span><span class="check-icon">✓</span> Utforsk i ditt eget tempo</span>
+          <span><span class="check-icon">✓</span> Ingen fasit – bare nye muligheter</span>
+          <span><span class="check-icon">✓</span> Gratis å prøve</span>
+        </section>
+
+        <section class="section steps-section" id="slik-fungerer-det">
+          <div class="section-heading">
+            <span class="eyebrow">Enkelt å komme i gang</span>
+            <h2>Tre steg. Litt mer klarhet.</h2>
+            <p>Du trenger ikke ha bestemt deg på forhånd. Begynn med å prøve.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card"><span class="step-number">01</span><span class="step-icon">⌕</span><h3>Les en situasjon</h3><p>Hver oppgave gir deg et lite innblikk i hvordan et fagområde kan brukes.</p></article>
+            <article class="step-card"><span class="step-number">02</span><span class="step-icon">☷</span><h3>Utforsk og svar</h3><p>Åpne hintene, skriv tankene dine og vurder hvor interessant oppgaven var.</p></article>
+            <article class="step-card"><span class="step-number">03</span><span class="step-icon">↗</span><h3>Se dine toppområder</h3><p>Resultatet viser hvilke oppgaver du selv syntes var mest spennende.</p></article>
+          </div>
+        </section>
+
+        <section class="section pricing-section" id="priser">
+          <div class="section-heading">
+            <span class="eyebrow">Velg det som passer deg</span>
+            <h2>Start gratis. Gå dypere når du vil.</h2>
+            <p>Begge nivåene lar deg utforske i ditt eget tempo. Premium-prisen er bare et forslag i denne prototypen.</p>
+          </div>
+          <div class="pricing-grid">
+            <article class="price-card">
+              <span class="price-label">NesteValg Basic</span>
+              <div class="price-amount">0 <span>kr</span></div>
+              <p class="price-subtitle">Oppdag interessene dine</p>
+              <ul class="feature-list">
+                <li>15 fagområder</li><li>15 interaktive oppgaver</li><li>Personlig interessetest</li><li>Topp 3 utdanningsområder</li><li>Kort begrunnelse for resultatet</li>
+              </ul>
+              <button class="button button-primary price-button" data-action="start-free">Start gratis test <span aria-hidden="true">→</span></button>
+            </article>
+            <article class="price-card premium-card">
+              <span class="premium-tag">Gå litt dypere</span>
+              <span class="price-label">NesteValg Premium</span>
+              <div class="price-amount">49,90 <span>kr</span></div>
+              <p class="price-subtitle">Foreslått engangsbetaling · ingen betaling i prototypen</p>
+              <ul class="feature-list">
+                <li>22 fagområder <small>15 oppgaveområder + 7 ekstra guider</small></li><li>75 interaktive oppgaver</li><li>Personlig interessetest</li><li>Topp 5 utdanningsområder</li><li>Detaljert begrunnelse</li><li>Studieforslag og læresteder <small>krever verifiserte data</small></li><li>Opptakskrav, studielengde og mulige yrker <small>krever verifiserte data</small></li><li>Sammenligning av studier <small>krever verifiserte data</small></li><li>Lagre personlige resultater</li>
+              </ul>
+              <button class="button button-primary price-button" data-action="start-premium">Prøv Premium-demo <span aria-hidden="true">→</span></button>
+              <p class="price-disclaimer">Demoen låser opp Premium-flyten uten kjøp. Opplysninger om ekte studier er ikke inkludert.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="why-section">
+          <div class="why-inner">
+            <div class="why-copy"><span class="eyebrow eyebrow-light">Hvorfor Neste Valg?</span><h2>Et godt valg starter med å bli litt bedre kjent med deg selv.</h2><p>Det er helt normalt å være usikker. Neste Valg hjelper deg å sortere tanker og oppdage muligheter – uten å bestemme for deg.</p><button class="button button-light" data-action="start-free">Finn din retning <span aria-hidden="true">→</span></button></div>
+            <div class="why-points">
+              <div><span class="why-icon">♡</span><span><strong>Dine interesser først</strong><small>Utforsk det som faktisk betyr noe for deg.</small></span></div>
+              <div><span class="why-icon">◎</span><span><strong>Plass til å være usikker</strong><small>Du trenger ikke ha hele planen klar.</small></span></div>
+              <div><span class="why-icon">↗</span><span><strong>Flere veier videre</strong><small>Se forslag som inspirasjon, ikke fasit.</small></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bottom-cta"><div><span class="eyebrow">Klar for å utforske?</span><h2>Det neste steget starter med deg.</h2></div><button class="button button-primary" data-action="start-free">Start gratis test <span aria-hidden="true">→</span></button></section>
+      </section>
+
+      <section id="about-view" class="view hidden">
+        <div class="about-page">
+          <a class="back-link" href="#hjem" data-view="home">← Til forsiden</a>
+          <span class="eyebrow">Om oss</span>
+          <h1>Et tryggere sted<br>å begynne å <span>utforske.</span></h1>
+          <p class="about-lead">Neste Valg (NV) er en ungdomsbedrift med et enkelt mål: gjøre det litt lettere å utforske utdanningsmuligheter når du ennå ikke vet helt hva du vil.</p>
+          <div class="about-cards"><article class="step-card"><span class="step-icon">♡</span><h3>Du kjenner deg selv best</h3><p>Testen er et verktøy for refleksjon. Forslagene skal inspirere, ikke velge på dine vegne.</p></article><article class="step-card"><span class="step-icon">◎</span><h3>Usikker? Det er helt greit.</h3><p>Det er lov å være nysgjerrig på flere ting, ombestemme seg og finne ut av veien underveis.</p></article><article class="step-card"><span class="step-icon">✳</span><h3>Bygd for å vokse</h3><p>Denne prototypen bruker fiktive eksempeldata. Faktiske studietilbud og opptakskrav må undersøkes hos lærestedene.</p></article></div>
+          <div class="about-note"><strong>En viktig presisering</strong><p>Oppgavene gir ikke medisinske, juridiske eller andre faglige råd. Premium-prisen er kun et forslag, og demoen tar ikke betalt. Ekte studieprogrammer, læresteder, opptakskrav og jobbmuligheter må kobles til verifiserte kilder før lansering.</p></div>
+          <button class="button button-primary" data-action="start-free">Prøv gratis test <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="test-view" class="view hidden">
+        <div class="test-shell">
+          <button class="back-link" data-action="exit-test">← Til forsiden</button>
+          <div class="test-top"><div><span id="tier-label" class="eyebrow">NesteValg Basic</span><h1 id="test-heading">Utforsk en oppgave</h1></div><span id="step-count" class="step-count">Oppgave 1 av 15</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Fremdrift i oppgavene" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"><span id="progress-fill"></span></div>
+          <div class="task-meta"><span id="task-type" class="tier-chip">Gratis test</span><span class="hidden-area">🔒 Fagområdet vises etter oppgaven</span></div>
+          <div id="task-content"></div>
+          <div id="test-error" class="form-error" role="alert" aria-live="polite"></div>
+          <div class="test-navigation"><button id="previous-step" class="button button-quiet" data-action="previous" hidden>← Forrige oppgave</button><button id="next-step" class="button button-primary" data-action="next">Neste oppgave <span aria-hidden="true">→</span></button></div>
+        </div>
+      </section>
+
+      <section id="results-view" class="view hidden">
+        <div class="results-shell">
+          <button class="back-link" data-action="back-to-test">← Tilbake til testen</button>
+          <div class="results-heading"><div><span id="result-tier" class="eyebrow">Dine muligheter</span><h1 id="result-heading">Dette fanget<br><span>interessen din.</span></h1><p id="result-subtitle">Resultatet bygger på interessen du selv oppga for oppgavene.</p></div><button class="button button-outline" data-action="retake">↻ Ta testen på nytt</button></div>
+          <div id="result-explanation" class="result-explanation"></div>
+          <div class="results-toolbar"><div><h2 id="areas-heading">Dine toppområder</h2><p id="areas-subtitle">Sortert etter hvor interessante oppgavene var for deg.</p></div><div class="result-actions"><button id="save-result" class="button button-outline" data-action="save-result">Lagre resultat</button><button id="share-result" class="button button-primary" data-action="share-result">Del resultat</button></div></div>
+          <p id="result-auth-note" class="result-auth-note">Logg inn for å lagre resultatet på kontoen din eller lage en privat delingslenke.</p>
+          <section id="share-result-panel" class="share-result-panel hidden">
+            <label for="share-link">Privat delingslenke · utløper etter 30 dager</label>
+            <div class="share-link-row"><input id="share-link" type="url" readonly><button class="button button-outline" data-action="copy-share">Kopier lenke</button><button class="button button-quiet" data-action="revoke-share">Trekk tilbake</button></div>
+            <p>Alle med lenken kan se den anonymiserte oppsummeringen. Fritekstsvar, e-post og navn deles ikke.</p>
+          </section>
+          <div id="area-results" class="area-results"></div>
+          <section id="premium-extra-areas" class="premium-extra-areas hidden">
+            <div class="extra-areas-heading"><div><span class="eyebrow">7 ekstra i Premium</span><h2>Flere fagområder å utforske</h2></div><p>Disse tilleggsområdene inngår ikke i oppgavescoren.</p></div>
+            <div id="extra-area-list" class="extra-area-grid"></div>
+            <p class="extra-area-disclaimer">Beskrivelsene og studiestedslistene er oppgitt i prosjektmaterialet, men er ikke faktasjekket mot lærestedenes nettsider. Tilbud, navn og studielengder kan endres. Kontroller oppdatert informasjon hos lærestedene før du søker.</p>
+          </section>
+          <section id="premium-next-steps" class="premium-next-steps hidden">
+            <span class="eyebrow">Neste steg</span><h2>Finn faktiske studier og læresteder</h2>
+            <p>Premium kan vise konkrete studieprogrammer, universiteter og høyskoler, opptakskrav, studielengde og mulige yrker når NesteValg kobles til verifiserte kilder. Denne prototypen inneholder ikke slike data, så vi viser ingen oppdiktede tilbud.</p>
+          </section>
+          <section id="free-upgrade" class="free-upgrade hidden">
+            <div><span class="eyebrow">Vil du utforske mer?</span><h2>Premium gir deg 75 oppgaver og dine topp 5.</h2><p>Se flere oppgaver og få en mer detaljert oppsummering.</p></div>
+            <button class="button button-primary" data-action="start-premium">Utforsk Premium <span aria-hidden="true">→</span></button>
+          </section>
+          <p class="results-footnote">Dette er refleksjon, ikke en fasit. Svarene dine på fritekstoppgavene leses eller vurderes ikke av tjenesten.</p>
+        </div>
+      </section>
+
+      <section id="account-view" class="view hidden">
+        <div class="account-page">
+          <button class="back-link" data-action="account-home">← Til forsiden</button>
+          <div class="account-heading"><div><span class="eyebrow">Din konto</span><h1>Mine lagrede resultater</h1><p id="account-email"></p></div><button class="button button-outline" data-action="sign-out">Logg ut</button></div>
+          <p class="account-privacy">Her lagres bare fagområdene og interesseskårene dine – ikke svarene du skrev i oppgavene.</p>
+          <div id="saved-results" class="saved-results"></div>
+          <div id="account-error" class="form-error" role="alert"></div>
+        </div>
+      </section>
+
+      <section id="shared-view" class="view hidden">
+        <div class="results-shell shared-page">
+          <a class="brand shared-brand" href="#hjem" data-view="home">NesteValg<span class="brand-period">.</span></a>
+          <span class="eyebrow">Delt resultat</span>
+          <h1>En anonymisert oppsummering</h1>
+          <p id="shared-status" class="shared-status">Laster delingslenken …</p>
+          <div id="shared-areas" class="area-results"></div>
+          <p class="results-footnote">Lenken viser bare fagområder og interesseskårer. Den inneholder ikke navn, e-post eller fritekstsvar.</p>
+          <button class="button button-primary" data-action="start-free">Ta din egen gratis test <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="brand brand-footer" href="#hjem" data-view="home"><span>NesteValg<span class="brand-period">.</span></span></a><span>En ungdomsbedrift som hjelper deg å utforske veien videre.</span><a href="#om-oss" data-view="about">Om Neste Valg</a></footer>
+
+    <div id="auth-dialog" class="auth-overlay hidden">
+      <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" data-action="auth-close" aria-label="Lukk innlogging">×</button>
+        <span class="eyebrow">NesteValg-konto</span>
+        <h2 id="auth-title">Logg inn</h2>
+        <p id="auth-description">Lagre og del resultatene dine på en trygg måte.</p>
+        <div id="auth-setup-notice" class="auth-setup-notice hidden"></div>
+        <button id="google-auth" class="button button-google" data-action="google-auth"><span class="google-g" aria-hidden="true">G</span> Fortsett med Google</button>
+        <div class="auth-divider"><span>eller med e-post</span></div>
+        <form id="auth-form">
+          <label for="auth-email">E-post</label>
+          <input id="auth-email" type="email" autocomplete="email" required>
+          <label for="auth-password">Passord</label>
+          <input id="auth-password" type="password" minlength="8" autocomplete="current-password" required>
+          <p id="password-hint" class="password-hint">Bruk minst 8 tegn.</p>
+          <button id="auth-submit" class="button button-primary auth-submit" type="submit">Logg inn</button>
+        </form>
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+        <button id="auth-mode-toggle" class="auth-mode-toggle" data-action="toggle-auth-mode">Har du ikke konto? Opprett konto</button>
+      </section>
+    </div>
+  </body>
+</html>
