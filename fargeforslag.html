@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <title>Fargeforslag – Neste Valg</title>
+    <style>
+      :root {
+        color: #292b30;
+        background: #f5f3ef;
+        font-family: "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 38px; }
+      h1, h2, p { margin-top: 0; }
+      .page-heading { max-width: 760px; margin: 0 auto 30px; text-align: center; }
+      .page-heading p { margin-bottom: 0; color: #64676c; line-height: 1.6; }
+      .previews { max-width: 1420px; margin: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+      .option {
+        --bg: #f6f4ee;
+        --ink: #292b30;
+        --muted: #696962;
+        --accent: #2a9d8f;
+        --highlight: #f4a261;
+        --surface: #fffefa;
+        overflow: hidden;
+        border: 1px solid #e1ded7;
+        border-radius: 17px;
+        background: var(--surface);
+        box-shadow: 0 10px 32px #292b3010;
+      }
+      .option-purple {
+        --bg: #f4f1ff;
+        --ink: #29283a;
+        --muted: #68677b;
+        --accent: #5546c7;
+        --highlight: #b9e4d0;
+        --surface: #fff;
+      }
+      .option-green {
+        --bg: #fbf7ef;
+        --ink: #293d33;
+        --muted: #68746b;
+        --accent: #315c4b;
+        --highlight: #c9785d;
+        --surface: #fffefa;
+      }
+      .option-name { padding: 15px 19px 12px; color: var(--ink); }
+      .option-name span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+      .mock-site { min-height: 352px; padding: 0 19px 20px; background: var(--bg); color: var(--ink); }
+      .mock-nav { height: 45px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+      .mock-brand { font-family: Georgia, serif; font-size: 17px; font-weight: 700; }
+      .mock-links { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 9px; }
+      .mock-link-button { padding: 7px 9px; border-radius: 7px; background: var(--accent); color: white; font-weight: 700; }
+      .mock-hero { min-height: 230px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 2px; }
+      .mock-copy { padding: 13px 0; }
+      .mock-kicker { color: var(--accent); font-size: 8px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+      .mock-copy h2 { margin: 10px 0; font: 700 clamp(16px, 1.9vw, 24px)/1.08 Georgia, serif; letter-spacing: -.7px; }
+      .mock-copy h2 em { color: var(--accent); }
+      .mock-copy p { margin-bottom: 12px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+      .mock-cta { display: inline-block; padding: 9px 11px; border-radius: 7px; background: var(--accent); color: white; font-size: 9px; font-weight: 700; }
+      .mock-link { margin-left: 7px; color: var(--ink); font-size: 9px; font-weight: 700; }
+      .mock-art { position: relative; width: 100%; aspect-ratio: 1; display: grid; place-items: center; }
+      .orbit { position: absolute; width: 88%; height: 88%; border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); border-radius: 50%; }
+      .orbit-two { width: 68%; height: 97%; transform: rotate(38deg); }
+      .orbit-three { width: 98%; height: 61%; transform: rotate(-35deg); }
+      .center { z-index: 1; width: 92px; height: 92px; display: grid; place-content: center; border: 5px solid color-mix(in srgb, var(--bg) 75%, white); border-radius: 50%; background: var(--accent); color: white; text-align: center; box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 25%, transparent); }
+      .center strong { font: 700 16px/1.05 Georgia, serif; }
+      .center small { margin-top: 4px; font-size: 8px; }
+      .float { position: absolute; z-index: 2; padding: 8px 9px; border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 8px; box-shadow: 0 5px 14px #0000000c; }
+      .float strong { display: block; }
+      .float small { display: block; margin-top: 2px; color: var(--muted); font-size: 7px; }
+      .float-top { top: 17%; left: -3%; }
+      .float-bottom { right: -5%; bottom: 17%; }
+      .swatches { display: flex; flex-wrap: wrap; gap: 8px 12px; padding: 15px 19px 18px; }
+      .swatch { display: flex; align-items: center; gap: 6px; color: #55575a; font-size: 9px; }
+      .swatch i { width: 17px; height: 17px; border: 1px solid #00000015; border-radius: 50%; }
+      .option-note { padding: 0 19px 17px; color: #64676c; font-size: 11px; line-height: 1.5; }
+      @media (max-width: 850px) {
+        body { padding: 25px; }
+        .previews { grid-template-columns: 1fr; max-width: 560px; }
+        .mock-site { min-height: 340px; }
+        .mock-copy h2 { font-size: 32px; }
+      }
+      @media (max-width: 480px) {
+        body { padding: 18px 12px; }
+        .mock-site { padding-right: 13px; padding-left: 13px; }
+        .option-name, .swatches { padding-right: 13px; padding-left: 13px; }
+        .option-note { padding-right: 13px; padding-left: 13px; }
+        .mock-links { gap: 6px; font-size: 8px; }
+        .mock-link-button { padding: 7px; }
+        .center { width: 75px; height: 75px; }
+        .center strong { font-size: 13px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-heading">
+      <h1>Tre fargeuttrykk for Neste Valg</h1>
+      <p>Samme forsideidé, vist med tre ulike paletter. Fargene er forslag – dette er en skisse, ikke en endring av nettsiden.</p>
+    </header>
+    <main class="previews">
+      <article class="option">
+        <h2 class="option-name">1. Trygg retning <span>Varm, tydelig og optimistisk</span></h2>
+        <div class="mock-site">
+          <div class="mock-nav"><span class="mock-brand">NesteValg.</span><span class="mock-links">Forside <span class="mock-link-button">Start gratis →</span></span></div>
+          <div class="mock-hero">
+            <div class="mock-copy">
+              <span class="mock-kicker">En liten oppgave kan vise en ny retning</span>
+              <h2>Opplev først.<br>Velg <em>etterpå.</em></h2>
+              <p>Utforsk hva du liker. Ingen fasit – bare nye muligheter.</p>
+              <span class="mock-cta">Start gratis test →</span><span class="mock-link">Utforsk Premium ↓</span>
+            </div>
+            <div class="mock-art"><i class="orbit"></i><i class="orbit orbit-two"></i><i class="orbit orbit-three"></i><div class="center"><strong>Din<br>retning</strong><small>begynner her</small></div><div class="float float-top"><strong>✦ Utforsk</strong><small>det du er nysgjerrig på</small></div><div class="float float-bottom"><strong>♡ På dine premisser</strong></div></div>
+          </div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="background:#17324d"></i>Blå #17324D</span>
+          <span class="swatch"><i style="background:#2a9d8f"></i>Turkis #2A9D8F</span>
+          <span class="swatch"><i style="background:#f6f4ee"></i>Krem #F6F4EE</span>
+          <span class="swatch"><i style="background:#f4a261"></i>Korall #F4A261</span>
+        </div>
+        <p class="option-note">Et trygt og vennlig førsteinntrykk – min anbefaling for målgruppen deres.</p>
+      </article>
+
+      <article class="option option-purple">
+        <h2 class="option-name">2. Frisk og ungdommelig <span>Moderne, kreativ og energisk</span></h2>
+        <div class="mock-site">
+          <div class="mock-nav"><span class="mock-brand">NesteValg.</span><span class="mock-links">Forside <span class="mock-link-button">Start gratis →</span></span></div>
+          <div class="mock-hero">
+            <div class="mock-copy">
+              <span class="mock-kicker">En liten oppgave kan vise en ny retning</span>
+              <h2>Opplev først.<br>Velg <em>etterpå.</em></h2>
+              <p>Utforsk hva du liker. Ingen fasit – bare nye muligheter.</p>
+              <span class="mock-cta">Start gratis test →</span><span class="mock-link">Utforsk Premium ↓</span>
+            </div>
+            <div class="mock-art"><i class="orbit"></i><i class="orbit orbit-two"></i><i class="orbit orbit-three"></i><div class="center"><strong>Din<br>retning</strong><small>begynner her</small></div><div class="float float-top"><strong>✦ Utforsk</strong><small>det du er nysgjerrig på</small></div><div class="float float-bottom"><strong>♡ På dine premisser</strong></div></div>
+          </div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="background:#5546c7"></i>Lilla #5546C7</span>
+          <span class="swatch"><i style="background:#b9e4d0"></i>Mint #B9E4D0</span>
+          <span class="swatch"><i style="background:#f4f1ff"></i>Lavendel #F4F1FF</span>
+          <span class="swatch"><i style="background:#29283a"></i>Mørk #29283A</span>
+        </div>
+        <p class="option-note">Mer særpreg og energi – fint hvis dere vil skille dere tydeligere ut.</p>
+      </article>
+
+      <article class="option option-green">
+        <h2 class="option-name">3. Rolig og naturlig <span>Varm, jordnær og personlig</span></h2>
+        <div class="mock-site">
+          <div class="mock-nav"><span class="mock-brand">NesteValg.</span><span class="mock-links">Forside <span class="mock-link-button">Start gratis →</span></span></div>
+          <div class="mock-hero">
+            <div class="mock-copy">
+              <span class="mock-kicker">En liten oppgave kan vise en ny retning</span>
+              <h2>Opplev først.<br>Velg <em>etterpå.</em></h2>
+              <p>Utforsk hva du liker. Ingen fasit – bare nye muligheter.</p>
+              <span class="mock-cta">Start gratis test →</span><span class="mock-link">Utforsk Premium ↓</span>
+            </div>
+            <div class="mock-art"><i class="orbit"></i><i class="orbit orbit-two"></i><i class="orbit orbit-three"></i><div class="center"><strong>Din<br>retning</strong><small>begynner her</small></div><div class="float float-top"><strong>✦ Utforsk</strong><small>det du er nysgjerrig på</small></div><div class="float float-bottom"><strong>♡ På dine premisser</strong></div></div>
+          </div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="background:#315c4b"></i>Grønn #315C4B</span>
+          <span class="swatch"><i style="background:#dce8dd"></i>Salvie #DCE8DD</span>
+          <span class="swatch"><i style="background:#fbf7ef"></i>Sand #FBF7EF</span>
+          <span class="swatch"><i style="background:#c9785d"></i>Terrakotta #C9785D</span>
+        </div>
+        <p class="option-note">Rolig og organisk – gir et mer nedpå og omsorgsfullt uttrykk.</p>
+      </article>
+    </main>
+  </body>
+</html>

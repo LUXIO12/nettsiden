@@ -8,9 +8,9 @@ window.NVAuth = (() => {
   }
 
   function setupMessage() {
-    if (!window.supabase?.createClient) return "Supabase-klienten ble ikke lastet. Kontroller internettilkoblingen og last siden på nytt.";
+    if (!window.supabase?.createClient) return "Innlogging og lagring er ikke tilgjengelig akkurat nå. Du kan fortsatt ta testen uten konto.";
     const config = window.NV_SUPABASE_CONFIG;
-    if (!config?.url || !config?.anonKey) return "Supabase er ikke konfigurert ennå. Opprett et Supabase-prosjekt, kjør supabase/schema.sql, og fyll inn prosjektets URL og anon/public key i supabase-config.js. Ikke bruk service_role-nøkkelen.";
+    if (!config?.url || !config?.anonKey) return "Innlogging, lagring og delingslenker er ikke aktivert i denne demoen ennå. Du kan fortsatt ta testen uten konto.";
     if (!isSecureSite()) return "Innlogging krever at siden åpnes fra HTTPS eller localhost. En file://-adresse støtter ikke Google-innlogging.";
     if (!state.supabase) return clientInitError || "Supabase-klienten er ikke klar ennå. Last siden på nytt, og kontroller nettverkstilkoblingen.";
     return "";
@@ -18,7 +18,7 @@ window.NVAuth = (() => {
 
   function renderAuthControls() {
     const button = document.getElementById("account-button");
-    button.textContent = state.user ? "Min side" : "Logg inn";
+    button.textContent = state.user ? "Min side" : setupMessage() ? "Innlogging kommer snart" : "Logg inn";
     button.dataset.action = state.user ? "open-account" : "auth-open";
     renderResultAuthState();
   }
@@ -28,7 +28,9 @@ window.NVAuth = (() => {
     if (!note) return;
     note.textContent = state.user
       ? "Innlogget: lagrede resultater er private på kontoen din. Delingslenker viser bare en anonymisert oppsummering."
-      : "Logg inn for å lagre resultatet på kontoen din eller lage en privat delingslenke.";
+      : setupMessage()
+        ? "Lagring og deling er ikke aktivert i denne demoen. Resultatet vises bare her i nettleseren."
+        : "Logg inn for å lagre resultatet på kontoen din eller lage en privat delingslenke.";
     const saveButton = document.getElementById("save-result");
     if (saveButton && state.savedResultId) saveButton.textContent = "✓ Resultat lagret";
   }
@@ -36,8 +38,11 @@ window.NVAuth = (() => {
   function updateAuthDialog() {
     const unavailable = setupMessage();
     const notice = document.getElementById("auth-setup-notice");
+    const config = window.NV_SUPABASE_CONFIG;
     notice.textContent = unavailable
-      ? `${unavailable} Aktiver Google i Supabase. I Google Cloud brukes ${window.NV_SUPABASE_CONFIG?.url ? `${window.NV_SUPABASE_CONFIG.url}/auth/v1/callback` : "https://<prosjekt>.supabase.co/auth/v1/callback"} som autorisert redirect-URI. Legg nettstedets HTTPS-adresse til i Supabase sin redirect-allowlist. Google-klienthemmeligheten skal bare legges inn i Supabase.`
+      ? config?.url && config?.anonKey
+        ? `${unavailable} Aktiver Google i Supabase. I Google Cloud brukes ${config.url}/auth/v1/callback som autorisert redirect-URI. Legg nettstedets HTTPS-adresse til i Supabase sin redirect-allowlist. Google-klienthemmeligheten skal bare legges inn i Supabase.`
+        : unavailable
       : "";
     notice.classList.toggle("hidden", !unavailable);
     document.getElementById("google-auth").disabled = Boolean(unavailable);
